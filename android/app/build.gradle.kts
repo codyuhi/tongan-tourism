@@ -12,12 +12,16 @@ val appVersionCode = appVersionName.substringBefore('-').split('.').map { it.toI
 
 android {
     namespace = "online.codyuhi.tongantourism"
-    compileSdk = 38
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "online.codyuhi.tongantourism"
         minSdk = 33
-        targetSdk = 38
+        targetSdk = 37
         versionName = appVersionName
         versionCode = appVersionCode
         buildConfigField("String", "API_BASE_URL", "\"${property("homelab.apiBaseUrl")}\"")
